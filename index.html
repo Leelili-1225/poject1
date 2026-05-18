@@ -245,16 +245,9 @@ body {
       <nav class="tab-rail">
         <button class="tab-btn" :class="{ active: activeTab === 'hq' }"     @click="switchTab('hq')">    🏢 总部运营工作台</button>
         <button class="tab-btn" :class="{ active: activeTab === 'store' }"  @click="switchTab('store')"> 🏬 门店店长工作台</button>
-        <button class="tab-btn" :class="{ active: activeTab === 'clerk' }"  @click="switchTab('clerk')"> 💊 店员企微侧边栏</button>
+        <button class="tab-btn" :class="{ active: activeTab === 'clerk' }"  @click="switchTab('clerk')"> 💊 店员工作台</button>
         <button class="tab-btn" :class="{ active: activeTab === 'member' }" @click="switchTab('member')">📱 会员端小程序</button>
       </nav>
-
-      <button @click="settingsOpen=true" class="settings-gear" title="API 设置">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
-      </button>
       <div class="hidden xl:block w-[100px]"></div>
     </div>
   </header>
@@ -363,7 +356,7 @@ body {
           <div class="mb-6">
             <h3 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">📋 今日任务看板</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl p-4 border border-blue-100"><p class="text-xs text-slate-400 font-medium">今日需触达会员</p><p class="text-2xl font-extrabold text-blue-600 mt-1">86</p><p class="text-xs text-slate-400 mt-0.5">人 · 完成 32人</p></div>
+              <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl p-4 border border-blue-100"><p class="text-xs text-slate-400 font-medium">今日需触达会员</p><p class="text-2xl font-extrabold text-blue-600 mt-1">86</p><p class="text-xs text-slate-400 mt-0.5">人 · 店员已触达 {{ clerkServedCount }} 人</p></div>
               <div class="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-4 border border-emerald-100"><p class="text-xs text-slate-400 font-medium">预计到店人数</p><p class="text-2xl font-extrabold text-emerald-600 mt-1">132</p><p class="text-xs text-slate-400 mt-0.5">人次 · 上午高峰</p></div>
               <div class="bg-gradient-to-br from-amber-50 to-white rounded-xl p-4 border border-amber-100"><p class="text-xs text-slate-400 font-medium">库存风险预警</p><p class="text-2xl font-extrabold text-amber-600 mt-1">3</p><p class="text-xs text-slate-400 mt-0.5">项 · 需立即补货</p></div>
               <div class="bg-gradient-to-br from-purple-50 to-white rounded-xl p-4 border border-purple-100"><p class="text-xs text-slate-400 font-medium">总部活动待执行</p><p class="text-2xl font-extrabold text-purple-600 mt-1">1</p><p class="text-xs text-slate-400 mt-0.5">项 · 《寒潮防护》</p></div>
@@ -398,40 +391,156 @@ body {
     </section>
     </transition>
 
-    <!-- ========== PAGE 3: 店员企微侧边栏 ========== -->
+    <!-- ========== PAGE 3: 店员工作台 ========== -->
     <transition name="tab-pane">
     <section v-if="activeTab === 'clerk'" key="clerk">
-      <div class="phone-frame">
-        <div class="bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-3.5 flex items-center justify-between"><div class="flex items-center gap-2"><svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg><span class="text-white text-sm font-semibold">企微侧边栏</span></div><span class="text-emerald-200 text-xs">百草堂 · 店员小王</span></div>
-        <div class="p-4 space-y-4">
-          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
-            <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-slate-700">👤 会员360°画像</h3><span class="text-xs text-slate-300">ID: VIP-08826</span></div>
-            <div class="flex items-center gap-4 mb-3"><div class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg">张</div><div><h4 class="text-base font-bold text-slate-800">张大爷</h4><div class="flex items-center gap-1.5 mt-0.5 flex-wrap"><span class="text-xs text-slate-400">68岁 · 男</span><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-500">高血压</span><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-600">冠心病</span><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">高价值会员</span></div></div></div>
-            <div class="bg-slate-50 rounded-xl p-3 mb-3"><p class="text-xs text-slate-400 mb-2">📅 近3个月购药记录</p><div class="space-y-1.5 text-xs"><div class="flex justify-between"><span class="text-slate-600">硝苯地平缓释片 30mg×7片</span><span class="text-slate-400">2026-04-28</span></div><div class="flex justify-between"><span class="text-slate-600">阿托伐他汀钙片 20mg×7片</span><span class="text-slate-400">2026-04-28</span></div><div class="flex justify-between"><span class="text-slate-600">缬沙坦胶囊 80mg×7粒</span><span class="text-slate-400">2026-03-15</span></div></div></div>
-            <div class="bg-red-50 rounded-xl p-3 flex items-start gap-2"><span class="text-lg shrink-0">⏰</span><div><p class="text-sm font-bold text-red-600">降压药余量不足3天！</p><p class="text-xs text-red-500 mt-0.5">硝苯地平缓释片预计将于5月19日用尽，建议今日触达复购提醒</p></div></div>
-          </div>
+      <div class="tablet-frame">
+        <div class="bg-gradient-to-r from-emerald-600 to-emerald-700 px-6 py-4 flex items-center justify-between"><span class="text-white text-lg font-bold">🏥 百草堂大药房 · 朝阳分店</span><span class="text-emerald-200 text-sm">店员工作台 · 小王</span></div>
+        <div class="p-5 space-y-4">
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-700 mb-3">🤖 AI 接待辅助</h3>
-            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-3 mb-3"><p class="text-xs font-semibold text-blue-800 mb-1">💬 AI 生成关怀话术</p><div class="text-xs text-slate-600 leading-relaxed bg-white/70 rounded-lg p-3" contenteditable="true" ref="messageRef" @input="onMessageEdit">张大爷您好！我是百草堂的小王 😊
-
-提醒您：您的降压药预计还有3天就用完了，这两天抽空来店里拿药吧～另外明天北京降温12度，早晚很凉，您出门一定多穿件外套。
-
-这周店里满199减50的活动很划算，总部《寒潮防护》活动也开始了。灵药精灵守护您的健康！🌿</div></div>
-            <div class="mb-3"><p class="text-xs font-semibold text-slate-600 mb-2">💊 关联药品推荐</p><div class="grid grid-cols-2 gap-2"><div class="bg-emerald-50 rounded-xl p-2.5 text-center border border-emerald-100"><p class="text-xs font-bold text-emerald-700">护肝片</p><p class="text-xs text-emerald-500">¥38.00</p><p class="text-[10px] text-slate-400">长期服药护肝必备</p></div><div class="bg-blue-50 rounded-xl p-2.5 text-center border border-blue-100"><p class="text-xs font-bold text-blue-700">深海鱼油软胶囊</p><p class="text-xs text-blue-500">¥128.00</p><p class="text-[10px] text-slate-400">辅助降血脂</p></div></div></div>
-            <div><p class="text-xs font-semibold text-slate-600 mb-2">🎫 客户专属可用券</p><div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-3 flex items-center justify-between border border-amber-100"><div><p class="text-sm font-bold text-amber-700">满199减50</p><p class="text-xs text-amber-500">有效期至 2026-05-31</p></div><span class="px-2 py-1 bg-amber-200 text-amber-800 rounded-lg text-xs font-bold">未使用</span></div></div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
-            <button @click="sendMessage" :disabled="messageSent" class="send-btn w-full py-3 rounded-xl font-bold text-white text-sm transition-all duration-300 mb-3" :class="messageSent?'sent':'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-lg shadow-emerald-200 hover:shadow-xl active:scale-[0.98]'"><span v-if="!messageSent">📤 一键发送给客户</span><span v-else class="flex items-center justify-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>已触达</span></button>
-            <p class="text-xs font-semibold text-slate-500 mb-2">📝 触达结果标记</p>
-            <div class="flex gap-2">
-              <button @click="markFollowUp('redeemed')" class="flex-1 py-2 rounded-lg text-xs font-semibold transition-all border" :class="followUpStatus==='redeemed'?'bg-emerald-50 text-emerald-600 border-emerald-300':'bg-white text-slate-400 border-slate-200 hover:border-emerald-300'">✅ 已核销</button>
-              <button @click="markFollowUp('not-purchased')" class="flex-1 py-2 rounded-lg text-xs font-semibold transition-all border" :class="followUpStatus==='not-purchased'?'bg-slate-100 text-slate-600 border-slate-300':'bg-white text-slate-400 border-slate-200 hover:border-slate-300'">⏸️ 暂未购买</button>
-              <button @click="markFollowUp('follow-up')" class="flex-1 py-2 rounded-lg text-xs font-semibold transition-all border" :class="followUpStatus==='follow-up'?'bg-amber-50 text-amber-600 border-amber-300':'bg-white text-slate-400 border-slate-200 hover:border-amber-300'">🔔 需跟回访</button>
+          <!-- 指标卡 -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-gradient-to-br from-emerald-50 to-white rounded-xl p-3 border border-emerald-100 text-center">
+              <p class="text-xs text-slate-400 font-medium">👥 当前在店顾客</p>
+              <p class="text-xl font-extrabold text-emerald-600 mt-1">{{ clerkCustomers.length }}</p>
+              <p class="text-xs text-slate-400 mt-0.5">人 · 待接待 {{ clerkCustomers.length - clerkServedCount }} 人</p>
             </div>
-            <p v-if="followUpStatus" class="text-xs text-slate-400 text-center mt-2">{{ followUpStatus==='redeemed'?'已标记：客户到店核销 ✓':followUpStatus==='not-purchased'?'已标记：暂未购买，下次跟进':'已标记：需7日后回访' }}</p>
+            <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl p-3 border border-blue-100 text-center">
+              <p class="text-xs text-slate-400 font-medium">💬 今日已触达</p>
+              <p class="text-xl font-extrabold text-blue-600 mt-1">{{ clerkServedCount }}</p>
+              <p class="text-xs text-slate-400 mt-0.5">人 · 累计服务</p>
+            </div>
+            <div class="bg-gradient-to-br from-purple-50 to-white rounded-xl p-3 border border-purple-100 text-center">
+              <p class="text-xs text-slate-400 font-medium">🎯 店长目标达成</p>
+              <p class="text-xl font-extrabold text-purple-600 mt-1">{{ clerkGoalProgress }}%</p>
+              <p class="text-xs text-slate-400 mt-0.5">{{ clerkContribution.campaignRecs + clerkContribution.expiryAlerts + clerkContribution.couponReminders }} 次有效触达</p>
+            </div>
           </div>
+
+          <!-- 顾客队列卡片 -->
+          <div class="space-y-3" style="max-height:460px;overflow-y:auto;">
+            <div v-for="(cust, idx) in clerkCustomers" :key="cust.id"
+                 class="bg-white rounded-2xl border-2 transition-all duration-300"
+                 :class="cust.served ? 'border-emerald-300 bg-emerald-50/30' : cust.expanded ? 'border-emerald-400 shadow-lg' : 'border-slate-100 shadow-sm hover:border-emerald-200 cursor-pointer'"
+                 @click="cust.expanded = !cust.expanded">
+
+              <!-- 卡片头部：顾客概要 -->
+              <div class="p-4 flex items-start gap-3">
+                <div class="w-11 h-11 rounded-full flex items-center justify-center text-white text-lg font-bold shadow shrink-0"
+                     :class="cust.served ? 'bg-gradient-to-br from-emerald-400 to-emerald-500' : 'bg-gradient-to-br from-amber-400 to-orange-500'">
+                  {{ cust.served ? '✓' : cust.avatar }}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="text-sm font-bold text-slate-800">{{ cust.name }}</h4>
+                    <span class="text-xs text-slate-400">{{ cust.age }}岁 · {{ cust.gender }}</span>
+                    <span v-for="tag in cust.tags" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold"
+                          :class="tag.includes('VIP')||tag.includes('高价值') ? 'bg-blue-50 text-blue-600' : 'bg-red-50 text-red-500'">{{ tag }}</span>
+                  </div>
+                  <!-- 购药记录 -->
+                  <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-slate-500">
+                    <span v-for="(p, pi) in cust.purchases" :key="pi" class="inline-flex items-center gap-1">
+                      <span class="w-1 h-1 rounded-full bg-slate-300"></span>{{ p.name.split(' ')[0] }} <span class="text-slate-400">{{ p.date.slice(5) }}</span>
+                    </span>
+                  </div>
+                </div>
+                <!-- 服务目标标签 -->
+                <span class="shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap"
+                      :class="cust.promptGoalIcon==='⚠️'?'bg-red-50 text-red-600':cust.promptGoalIcon==='🎯'?'bg-amber-50 text-amber-600':cust.promptGoalIcon==='📦'?'bg-purple-50 text-purple-600':'bg-blue-50 text-blue-600'">
+                  {{ cust.promptGoalIcon }} {{ cust.promptGoal }}
+                </span>
+              </div>
+
+              <!-- 展开详情 -->
+              <div v-if="cust.expanded && !cust.served" class="px-4 pb-4 border-t border-slate-50">
+                <!-- AI用药习惯检测 -->
+                <div class="mt-3 bg-slate-50 rounded-xl p-3">
+                  <p class="text-xs font-semibold text-slate-500 mb-2">🧬 AI 用药习惯检测</p>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-white rounded-lg p-2">
+                      <span class="text-slate-400">购药周期</span>
+                      <p class="font-semibold text-slate-700 mt-0.5">{{ cust.habit.cycle }}</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-2">
+                      <span class="text-slate-400">用药依从性</span>
+                      <p class="font-semibold text-slate-700 mt-0.5">{{ cust.habit.adherence }}</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-2">
+                      <span class="text-slate-400">消费偏好</span>
+                      <p class="font-semibold text-slate-700 mt-0.5">{{ cust.habit.preference }}</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-2">
+                      <span class="text-slate-400">价格敏感度</span>
+                      <p class="font-semibold text-slate-700 mt-0.5">{{ cust.habit.priceSensitivity }}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- AI对话提示 -->
+                <div class="mt-3 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-3">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-xs font-semibold text-blue-800">💬 AI 对话提示</span>
+                    <span class="text-[10px] text-blue-500 bg-blue-100 px-1.5 py-0.5 rounded-full">服务目标：{{ cust.promptGoal }}</span>
+                  </div>
+                  <div class="text-xs text-slate-700 leading-relaxed bg-white/80 rounded-lg p-3"
+                       contenteditable="true"
+                       @input="e => cust.aiPrompt = e.target.innerText">{{ cust.aiPrompt }}</div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="mt-3 flex gap-2">
+                  <button @click.stop="clerkSendMsg(cust)"
+                          class="flex-1 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-lg shadow-emerald-200 active:scale-[0.98] transition-all">
+                    📤 一键发送
+                  </button>
+                  <button @click.stop="clerkRefreshPrompt(cust)"
+                          :disabled="cust.aiLoading"
+                          class="px-4 py-2.5 rounded-xl font-bold text-sm border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 active:scale-[0.98] transition-all disabled:opacity-50">
+                    {{ cust.aiLoading ? '⏳ 生成中...' : '🔄 换一条话术' }}
+                  </button>
+                  <button @click.stop="clerkMarkServed(cust)"
+                          class="px-4 py-2.5 rounded-xl font-bold text-sm border border-slate-200 bg-white text-slate-500 hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300 active:scale-[0.98] transition-all">
+                    ✅ 已接待
+                  </button>
+                </div>
+              </div>
+
+              <!-- 已服务状态 -->
+              <div v-if="cust.served" class="px-4 pb-4">
+                <div class="bg-emerald-50 rounded-xl p-3 flex items-center gap-2">
+                  <span class="text-lg">✅</span>
+                  <div>
+                    <p class="text-sm font-bold text-emerald-700">已触达 · 话术已发送至{{ cust.name }}企微会话</p>
+                    <p class="text-xs text-emerald-500 mt-0.5">服务目标：{{ cust.promptGoal }} · 已计入店长目标贡献</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 店长目标联动面板 -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">📋 今日为店长贡献</h3>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-amber-50 rounded-lg px-3 py-2">
+                <span class="font-semibold text-amber-700">🎯 寒潮防护活动</span>
+                <span class="text-amber-600">已推荐感冒灵组合 <b>{{ clerkContribution.campaignRecs }}</b> 次 → 预计核销+{{ Math.floor(clerkContribution.campaignRecs * 0.5) }}</span>
+              </div>
+              <div class="flex items-center justify-between bg-purple-50 rounded-lg px-3 py-2">
+                <span class="font-semibold text-purple-700">📦 滞销品清仓</span>
+                <span class="text-purple-600">蒙脱石散已推荐 <b>{{ clerkContribution.slowMovingRecs }}</b> 次 → 已售{{ clerkContribution.slowMovingSold }}盒</span>
+              </div>
+              <div class="flex items-center justify-between bg-red-50 rounded-lg px-3 py-2">
+                <span class="font-semibold text-red-600">⚠️ 用药到期预警</span>
+                <span class="text-red-500">已触达 <b>{{ clerkContribution.expiryAlerts }}</b> 人 · {{ clerkCustomers.filter(c=>c.promptGoal==='用药到期提醒'&&!c.served).length }} 人待触达</span>
+              </div>
+              <div class="flex items-center justify-between bg-blue-50 rounded-lg px-3 py-2">
+                <span class="font-semibold text-blue-700">🎫 优惠券提醒</span>
+                <span class="text-blue-600">已提醒 <b>{{ clerkContribution.couponReminders }}</b> 次 · 促进核销</span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -479,8 +588,8 @@ body {
     <div class="chat-panel-header" :class="'mode-'+chatMode">
       <div class="ai-avatar">🧝</div>
       <div class="flex-1">
-        <div class="text-sm">扁鹊芯 · BianQueCore <span v-if="apiConfigured" class="text-[10px] opacity-60 ml-1">· 通义千问</span></div>
-        <div class="text-xs opacity-70">{{ chatMode === 'hq' ? '全局大脑模式' : chatMode === 'b' ? '智能助理模式' : '智慧医生模式' }}<span v-if="!apiConfigured" class="ml-1 text-[10px] opacity-50">· 未配置API</span></div>
+        <div class="text-sm">扁鹊芯 · BianQueCore</div>
+        <div class="text-xs opacity-70">{{ chatMode === 'hq' ? '全局大脑模式' : activeTab === 'clerk' ? '店员接待模式' : chatMode === 'b' ? '智能助理模式' : '智慧医生模式' }}</div>
       </div>
       <button @click="chatOpen=false" class="text-white/70 hover:text-white text-lg leading-none">&times;</button>
     </div>
@@ -490,7 +599,7 @@ body {
       <div v-for="(msg, i) in chatMessages" :key="i" class="chat-msg" :class="msg.role">
         <div class="msg-avatar">{{ msg.role==='ai'?'🧝':(chatMode==='hq'?'🏢':chatMode==='b'?'👤':'🏥') }}</div>
         <div class="msg-bubble">
-          <div v-if="msg.html" v-html="msg.html"></div>
+          <div v-if="msg.html" v-html="msg.text"></div>
           <div v-else v-text="msg.text"></div>
           <div v-if="msg.confirmActions" class="chat-confirm-row" style="margin-top:10px;padding:0;">
             <button v-for="act in msg.confirmActions" :key="act.label" class="chat-confirm-btn" :class="act.style" @click="handleConfirmAction(act,i)">{{ act.label }}</button>
@@ -507,11 +616,17 @@ body {
         <button class="chat-quick-btn q-hq" @click="quickAsk('一键下发活动到全国门店')">📡 一键下发</button>
         <button class="chat-quick-btn q-hq" @click="quickAsk('查看门店执行监控')">📊 执行监控</button>
       </template>
-      <template v-else-if="chatMode==='b'">
+      <template v-else-if="chatMode==='b' && activeTab==='store'">
         <button class="chat-quick-btn" @click="quickAsk('今天需要进什么货？')">📦 今日进货</button>
         <button class="chat-quick-btn" @click="quickAsk('有什么库存预警？')">⚠️ 库存预警</button>
         <button class="chat-quick-btn" @click="quickAsk('总部活动怎么执行？')">📢 活动执行</button>
         <button class="chat-quick-btn" @click="quickAsk('今天有什么要注意的？')">📊 今日简报</button>
+      </template>
+      <template v-else-if="activeTab==='clerk'">
+        <button class="chat-quick-btn q-b" @click="quickAsk('今天进店的顾客有哪些？')">👥 进店顾客</button>
+        <button class="chat-quick-btn q-b" @click="quickAsk('帮我分析张大爷的用药习惯')">🧬 用药习惯</button>
+        <button class="chat-quick-btn q-b" @click="quickAsk('帮我生成顾客关怀话术')">💬 生成话术</button>
+        <button class="chat-quick-btn q-b" @click="quickAsk('今天店长目标完成情况怎么样？')">🎯 店长目标</button>
       </template>
       <template v-else>
         <button class="chat-quick-btn q-c" @click="quickAsk('最近嗓子疼，有点咳嗽')">😷 感冒/咳嗽</button>
@@ -524,56 +639,9 @@ body {
     <!-- Input -->
     <div class="chat-input-row">
       <input v-model="chatInput" @keyup.enter="sendChatMsg"
-             :placeholder="chatMode==='hq'?'输入指令，如：信号、生成活动、下发、监控...' : chatMode==='b'?'输入指令，如：进货、预警、活动、简报...' : '描述您的症状或问题...'"
+             :placeholder="chatMode==='hq'?'输入指令，如：信号、生成活动、下发、监控...' : activeTab==='clerk'?'输入指令，如：查顾客、分析习惯、生成话术、店长目标...' : chatMode==='b'?'输入指令，如：进货、预警、活动、简报...' : '描述您的症状或问题...'"
              ref="chatInputEl">
       <button @click="sendChatMsg" :disabled="aiLoading" :class="(chatMode==='hq'?'btn-hq':chatMode==='c'?'btn-c':'')+(aiLoading?' opacity-50 cursor-not-allowed':'')">{{ aiLoading ? '⏳' : '➤' }}</button>
-    </div>
-  </div>
-  </transition>
-
-  <!-- ==================== API SETTINGS MODAL ==================== -->
-  <transition name="tab-pane">
-  <div v-if="settingsOpen" class="settings-backdrop" @click.self="settingsOpen=false">
-    <div class="settings-modal animate-slide-down">
-      <div class="flex items-center justify-between mb-5">
-        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">⚙️ API 设置</h3>
-        <button @click="settingsOpen=false" class="text-slate-300 hover:text-slate-600 text-xl leading-none">&times;</button>
-      </div>
-
-      <div class="mb-4">
-        <label class="block text-xs font-semibold text-slate-500 mb-1.5">API Key</label>
-        <div class="flex gap-2">
-          <input :type="showKey?'text':'password'" v-model="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx"
-                 class="flex-1 px-3 py-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-50 transition-all">
-          <button @click="showKey=!showKey" class="px-3 py-2.5 border border-slate-200 rounded-lg text-xs text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-all">
-            {{ showKey ? '隐藏' : '显示' }}
-          </button>
-        </div>
-        <p class="text-[10px] text-slate-400 mt-1">使用阿里云百炼 DashScope API Key · <a href="https://dashscope.console.aliyun.com/apiKey" target="_blank" class="text-purple-500 underline">获取 Key</a></p>
-      </div>
-
-      <div class="mb-5">
-        <label class="block text-xs font-semibold text-slate-500 mb-1.5">模型</label>
-        <select v-model="model" class="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:border-purple-400 bg-white">
-          <option value="qwen-plus">qwen-plus（推荐 · 性能与速度均衡）</option>
-          <option value="qwen-max">qwen-max（最强 · 复杂任务）</option>
-          <option value="qwen-turbo">qwen-turbo（极速 · 简单任务）</option>
-        </select>
-      </div>
-
-      <div class="flex gap-2">
-        <button @click="testConnection" :disabled="testingConnection"
-                class="flex-1 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all disabled:opacity-50">
-          <span v-if="!testingConnection">🔍 测试连接</span>
-          <span v-else>⏳ 测试中...</span>
-        </button>
-        <button @click="saveSettings"
-                class="flex-1 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 transition-all shadow-lg shadow-purple-200">
-          💾 保存设置
-        </button>
-      </div>
-      <p v-if="testResult" class="text-xs mt-3 text-center" :class="testResult.ok?'text-emerald-500':'text-red-400'">{{ testResult.msg }}</p>
-      <p class="text-[10px] text-slate-300 text-center mt-3">API Key 保存在浏览器本地存储，不会上传至任何第三方</p>
     </div>
   </div>
   </transition>
@@ -601,8 +669,84 @@ createApp({
         { name:'蒙脱石散',         currentStock:36, risk:'low',    suggestedRestock:20,  status:'pending', reason:'库存充足，按常规周期补充' },
       ],
 
-      messageSent: false,
-      followUpStatus: '',
+      /* ---- Page 3: 店员工作台 ---- */
+      clerkCustomers: [
+        {
+          id:'VIP-08826', name:'张大爷', age:68, gender:'男', avatar:'张', expanded:true, served:false, aiLoading:false,
+          tags:['高血压','冠心病','高价值会员'],
+          purchases:[
+            {name:'硝苯地平缓释片 30mg×7片',date:'2026-04-28'},
+            {name:'阿托伐他汀钙片 20mg×7片',date:'2026-04-28'},
+            {name:'缬沙坦胶囊 80mg×7粒',date:'2026-03-15'},
+          ],
+          habit:{
+            cycle:'每28天复购降压药，周期稳定',
+            adherence:'依从性良好，近3个月无断药',
+            preference:'信任店员推荐，曾2次接受关联药品推荐',
+            priceSensitivity:'对满199减50敏感，上次使用同类券',
+          },
+          aiPrompt:'张大爷您好！您的降压药预计还有3天就用完了，这两天抽空来店里拿药吧～这周店里满199减50的活动很划算，您常用的硝苯地平+阿托伐他汀正好可以凑单。另外明天降温12度，您出门一定多穿件外套！',
+          promptGoal:'用药到期提醒', promptGoalIcon:'⚠️',
+        },
+        {
+          id:'VIP-09152', name:'李阿姨', age:62, gender:'女', avatar:'李', expanded:false, served:false, aiLoading:false,
+          tags:['糖尿病','VIP会员'],
+          purchases:[
+            {name:'盐酸二甲双胍片 0.5g×20片',date:'2026-04-20'},
+            {name:'血糖仪试纸 50条装',date:'2026-03-28'},
+            {name:'阿卡波糖胶囊 50mg×15粒',date:'2026-03-10'},
+          ],
+          habit:{
+            cycle:'二甲双胍每25-30天复购，周期略有波动',
+            adherence:'血糖仪试纸超期15天未购，存在监测断档风险',
+            preference:'关注血糖管理，对辅助降糖保健品接受度高',
+            priceSensitivity:'中低敏感，优先考虑疗效和品牌',
+          },
+          aiPrompt:'李阿姨您好！最近血糖控制得怎么样？您的血糖仪试纸可能需要补货了哦，监测不能断～这周寒潮降温，店里维C和防护用品都在做活动，您顺便带一盒试纸正好可以凑满减！百草堂小王随时为您服务 🌿',
+          promptGoal:'用药到期提醒', promptGoalIcon:'⚠️',
+        },
+        {
+          id:'VIP-10329', name:'王叔叔', age:55, gender:'男', avatar:'王', expanded:false, served:false, aiLoading:false,
+          tags:['慢病高复购','高价值会员'],
+          purchases:[
+            {name:'阿托伐他汀钙片 20mg×7片',date:'2026-04-15'},
+            {name:'苯磺酸氨氯地平片 5mg×7片',date:'2026-04-15'},
+            {name:'阿司匹林肠溶片 100mg×30片',date:'2026-03-22'},
+          ],
+          habit:{
+            cycle:'心脑血管组合每30天复购，周期非常稳定',
+            adherence:'依从性优秀，近6个月从未断药',
+            preference:'习惯组合购买，对套餐推荐接受度高',
+            priceSensitivity:'对满减敏感，持有未使用满199减50券',
+          },
+          aiPrompt:'王叔叔您好！您的心脑血管养护组合差不多该续了，这周店里满199减50的活动还在，您常用的降压降脂药正好凑满减！另外明天大降温，您出门遛弯记得多穿点，早晚尽量别出门了～灵药精灵守护您的健康！',
+          promptGoal:'提升券核销', promptGoalIcon:'🎯',
+        },
+        {
+          id:'VIP-11705', name:'赵大妈', age:48, gender:'女', avatar:'赵', expanded:false, served:false, aiLoading:false,
+          tags:['易过敏体质','家庭会员'],
+          purchases:[
+            {name:'氯雷他定片 10mg×6片',date:'2026-03-05'},
+            {name:'布地奈德鼻喷剂 64μg×120喷',date:'2026-02-18'},
+            {name:'生理性海水鼻腔喷雾',date:'2026-01-30'},
+          ],
+          habit:{
+            cycle:'抗过敏用药周期性购买（花粉季2-5月高频，其他月份低频）',
+            adherence:'花粉季前未提前备药，每次都等发作才购买——可建议提前囤货',
+            preference:'偏好鼻喷剂+口服药组合使用，对联合推荐不排斥',
+            priceSensitivity:'中等，关注疗效＞价格，但优惠信息会促使尝试新品',
+          },
+          aiPrompt:'赵大妈您好！您上次配的抗过敏药差不多用完了，今年花粉季比往年重，建议您提前备上～氯雷他定+鼻喷剂组合装现在活动价很划算！另外店里新到了儿童退热贴9.9秒杀，家里有小孩可以顺便看一下。明天降温注意保暖哦！',
+          promptGoal:'活动推荐', promptGoalIcon:'🆕',
+        },
+      ],
+      clerkContribution:{
+        campaignRecs:4,
+        slowMovingRecs:2,
+        slowMovingSold:1,
+        expiryAlerts:1,
+        couponReminders:3,
+      },
 
       couponClaimed: false,
       orderPlaced: false,
@@ -619,7 +763,7 @@ createApp({
       /* ---- API Settings ---- */
       settingsOpen: false,
       showKey: false,
-      apiKey: localStorage.getItem('bqc_api_key') || '',
+      apiKey: localStorage.getItem('bqc_api_key') || 'sk-59930e59fd0648f9b7648bbc92e4493e',
       model: localStorage.getItem('bqc_model') || 'qwen-plus',
       testingConnection: false,
       testResult: null,
@@ -638,6 +782,19 @@ createApp({
     },
     restockTotalAmount() {
       return this.restockItems.filter(i => i.status === 'pending').reduce((sum, i) => sum + i.suggestedRestock * 18, 0);
+    },
+    clerkServedCount() {
+      return this.clerkCustomers.filter(c => c.served).length;
+    },
+    clerkGoalProgress() {
+      const weights = { campaignRecs:5, slowMovingRecs:3, expiryAlerts:2, couponReminders:3 };
+      const goals = { campaignRecs:8, slowMovingRecs:4, expiryAlerts:3, couponReminders:6 };
+      let score = 0, maxScore = 0;
+      for (const k of Object.keys(weights)) {
+        score += Math.min(this.clerkContribution[k] / goals[k], 1) * weights[k];
+        maxScore += weights[k];
+      }
+      return Math.round(score / maxScore * 100);
     },
     chatMode() {
       if (this.activeTab === 'hq') return 'hq';
@@ -687,13 +844,66 @@ createApp({
       this.showToast(`补货单已确认！共${p.length}项，¥${t.toLocaleString('zh-CN')}`);
     },
 
-    /* ======== Page 3 ======== */
-    sendMessage() { if(this.messageSent)return; this.messageSent=true; this.showToast('关怀话术已成功发送至张大爷企微会话！'); },
-    markFollowUp(s) {
-      this.followUpStatus=s;
-      this.showToast(`触达结果已标记为：${{redeemed:'已核销', 'not-purchased':'暂未购买', 'follow-up':'需跟回访'}[s]}`);
+    /* ======== Page 3: 店员工作台 ======== */
+    clerkSendMsg(cust) {
+      if (cust.served) return;
+      cust.served = true;
+      cust.expanded = false;
+      // Update contribution counters
+      if (cust.promptGoal==='用药到期提醒') this.clerkContribution.expiryAlerts++;
+      else if (cust.promptGoal==='提升券核销') this.clerkContribution.couponReminders++;
+      else if (cust.promptGoal==='活动推荐') this.clerkContribution.campaignRecs++;
+      else if (cust.promptGoal==='清滞销库存') this.clerkContribution.slowMovingRecs++;
+      this.showToast(`关怀话术已成功发送至${cust.name}企微会话！`);
     },
-    onMessageEdit(e) { this._em = e.target.innerText; },
+    clerkMarkServed(cust) {
+      if (cust.served) return;
+      cust.served = true;
+      cust.expanded = false;
+      this.showToast(`${cust.name} 已标记为已接待`);
+    },
+    async clerkRefreshPrompt(cust) {
+      if (!this.apiConfigured || cust.aiLoading) return;
+      cust.aiLoading = true;
+      try {
+        const promptCtx = `你是扁鹊芯智能助理。当前店员面对顾客：${cust.name}，${cust.age}岁${cust.gender}。
+健康标签：${cust.tags.join('、')}。
+用药习惯：周期${cust.habit.cycle}，依从性${cust.habit.adherence}，偏好${cust.habit.preference}，价格敏感度${cust.habit.priceSensitivity}。
+服务目标：${cust.promptGoal}。
+当前活动：寒潮防护促销方案（感冒灵买2送1、维C第二件半价），满199减50券。
+请生成一条50-80字的店员对顾客关怀话术，语气亲切自然，融入用药提醒/活动推荐/天气关怀。只输出话术本身，不加引号或前缀。`;
+        const messages = [
+          { role:'system', content:promptCtx },
+          { role:'user', content:'请为这位顾客生成一条关怀话术' },
+        ];
+        const response = await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':`Bearer ${this.apiKey}`},
+          body: JSON.stringify({ model:this.model, messages, stream:true, temperature:0.9, max_tokens:256 }),
+        });
+        if (!response.ok) throw new Error('API error');
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '', fullText = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, {stream:true});
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            if (!line.trim().startsWith('data:')) continue;
+            const d = line.trim().slice(5).trim();
+            if (d==='[DONE]') continue;
+            try { const j=JSON.parse(d); const delta=j.choices?.[0]?.delta?.content; if(delta){ fullText+=delta; cust.aiPrompt=fullText; } } catch(e){}
+          }
+        }
+      } catch(e) {
+        this.showToast('话术生成失败：'+e.message, '⚠️');
+      } finally {
+        cust.aiLoading = false;
+      }
+    },
 
     /* ======== Page 4 ======== */
     claimCoupon() { if(this.couponClaimed)return; this.couponClaimed=true; this.showToast('满199减50优惠券已领取！'); },
@@ -919,7 +1129,16 @@ createApp({
 
 📊 昨日全国500家门店数据：销售额 ¥12M（+18%），活动核销率 52%
 
-需要我展开哪一项？或回复「信号」「生成活动」「下发」快速操作。${this.apiConfigured?'':'（⚠️ 未配置API，点击右上角⚙️设置）'}`);
+需要我展开哪一项？或回复「信号」「生成活动」「下发」快速操作。`);
+      } else if (this.activeTab==='clerk') {
+        this.pushAi(`小王早上好！我是您的<b>智能助理</b>「扁鹊芯」。
+
+今日店员工作概览：
+👥 <b>当前在店顾客</b>：${this.clerkCustomers.length}人（${this.clerkCustomers.filter(c=>c.promptGoal==='用药到期提醒').length}人用药到期需提醒，${this.clerkCustomers.filter(c=>c.promptGoal==='提升券核销').length}人持未使用券）
+⚠️ <b>用药到期预警</b>：${this.clerkCustomers.filter(c=>c.promptGoal==='用药到期提醒'&&!c.served).length}人待触达
+🎯 <b>店长目标</b>：当前完成度 ${this.clerkGoalProgress}%，活动推荐${this.clerkContribution.campaignRecs}次
+
+需要我帮您分析哪位顾客的用药习惯、或生成关怀话术？`);
       } else if (this.chatMode==='b') {
         this.pushAi(`店长早上好！我是您的<b>智能助理</b>「扁鹊芯」。
 
@@ -929,7 +1148,7 @@ createApp({
 📢 <b>总部活动</b>《寒潮防护促销方案》执行清单待确认
 👥 <b>重点会员跟进</b>（5人待触达，含用药到期提醒）
 
-需要我从哪项开始汇报？${this.apiConfigured?'':'（⚠️ 未配置API，点击右上角⚙️设置）'}`);
+需要我从哪项开始汇报？`);
       } else {
         this.pushAi(`🌿 您好，我是您的<b>智慧医生</b>「扁鹊芯」。
 
@@ -941,7 +1160,7 @@ createApp({
 
 🌡️ 温馨提示：明日寒潮来袭降温12°C，记得添衣保暖，预防感冒。
 
-请问今天有什么可以帮您的？（如身体不适请尽量描述症状：哪里不舒服、持续多久、有无发热等）${this.apiConfigured?'':'（⚠️ 未配置API，点击右上角⚙️设置）'}`);
+请问今天有什么可以帮您的？（如身体不适请尽量描述症状：哪里不舒服、持续多久、有无发热等）`);
       }
     },
 
